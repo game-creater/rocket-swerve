@@ -32,12 +32,34 @@
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       background-color: #0b1120;
       overflow: hidden;
+      touch-action: none;
+    }
+    .side-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 1;
+      touch-action: none;
+      cursor: pointer;
+    }
+    .side-zone.left {
+      left: 0;
+    }
+    .side-zone.right {
+      right: 0;
     }
     #game-container {
       position: relative;
       width: 100%;
       height: 100%;
-      z-index: 1;
+      z-index: 2;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #game-container canvas {
+      pointer-events: auto;
+      touch-action: none;
     }
     .side-hint {
       display: none;
@@ -45,12 +67,15 @@
       top: 50%;
       transform: translateY(-50%);
       color: #ffffff;
-      opacity: 0.18;
+      opacity: 0.22;
       font-family: Arial, sans-serif;
-      font-size: 36px;
+      font-size: 40px;
       font-weight: bold;
       pointer-events: none;
-      z-index: 0;
+      transition: opacity 0.1s ease;
+    }
+    .side-hint.active {
+      opacity: 0.9;
     }
     .side-hint.left {
       left: calc(env(safe-area-inset-left) + 28px);
@@ -68,10 +93,14 @@
 </head>
 <body>
   <div id="game-root">
-    <div class="side-hint left">◀</div>
-    <div class="side-hint right">▶</div>
+    <div id="tap-left" class="side-zone left">
+      <div class="side-hint left">◀</div>
+    </div>
+    <div id="tap-right" class="side-zone right">
+      <div class="side-hint right">▶</div>
+    </div>
     <div id="game-container"></div>
   </div>
-  <script src="game.js"></script>
+  <script src="game.js?v=2"></script>
 </body>
 </html>
