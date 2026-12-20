@@ -854,6 +854,7 @@ class MainScene extends Phaser.Scene {
 
 const config = {
   type: Phaser.AUTO,
+  parent: 'game-container',
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
   scale: {
@@ -863,4 +864,38 @@ const config = {
   scene: [MainScene]
 };
 
-new Phaser.Game(config);
+const game = new Phaser.Game(config);
+
+const syncViewportSize = () => {
+  const root = document.getElementById('game-root');
+  if (root && window.visualViewport) {
+    root.style.width = `${Math.floor(window.visualViewport.width)}px`;
+    root.style.height = `${Math.floor(window.visualViewport.height)}px`;
+    root.style.top = `${Math.floor(window.visualViewport.offsetTop)}px`;
+    root.style.left = `${Math.floor(window.visualViewport.offsetLeft)}px`;
+  }
+  game.scale.refresh();
+};
+
+window.addEventListener('resize', () => {
+  syncViewportSize();
+  setTimeout(syncViewportSize, 150);
+});
+window.addEventListener('orientationchange', () => {
+  setTimeout(syncViewportSize, 150);
+  setTimeout(syncViewportSize, 400);
+});
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', syncViewportSize);
+  window.visualViewport.addEventListener('scroll', syncViewportSize);
+}
+syncViewportSize();
+
+window.addEventListener('pointerdown', (e) => {
+  if (!e.isPrimary) return;
+  if (e.target && e.target.tagName === 'CANVAS') return;
+  const scene = game.scene.getScene('MainScene');
+  if (!scene || scene.state !== 'PLAYING') return;
+  const dir = e.clientX < window.innerWidth / 2 ? -1 : 1;
+  scene.movePlayer(dir);
+});
