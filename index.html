@@ -94,13 +94,17 @@
 <body>
   <div id="game-root">
     <div id="tap-left" class="side-zone left">
-      <div class="side-hint left">◀</div>
+      <svg class="side-hint left" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="17,4 7,12 17,20" fill="currentColor" />
+      </svg>
     </div>
     <div id="tap-right" class="side-zone right">
-      <div class="side-hint right">▶</div>
+      <svg class="side-hint right" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="7,4 17,12 7,20" fill="currentColor" />
+      </svg>
     </div>
     <div id="game-container"></div>
   </div>
-  <script src="game.js?v=3"></script>
+  <script src="game.js?v=4"></script>
 </body>
 </html>

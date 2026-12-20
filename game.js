@@ -160,17 +160,11 @@ class MainScene extends Phaser.Scene {
     this.add.rectangle((LANE_X[0] + LANE_X[1]) / 2, GAME_HEIGHT / 2, 2, GAME_HEIGHT, 0xffffff, 0.12);
     this.add.rectangle((LANE_X[1] + LANE_X[2]) / 2, GAME_HEIGHT / 2, 2, GAME_HEIGHT, 0xffffff, 0.12);
 
-    this.leftHint = this.add.text(24, PLAYER_Y, '◀', {
-      fontFamily: 'Arial, sans-serif',
-      fontSize: '26px',
-      color: '#ffffff'
-    }).setOrigin(0.5).setAlpha(0.2).setDepth(5).setVisible(false);
+    this.leftHint = this.add.triangle(24, PLAYER_Y, 18, 0, 0, 11, 18, 22, 0xffffff)
+      .setOrigin(0.5).setAlpha(0.2).setDepth(5).setVisible(false);
 
-    this.rightHint = this.add.text(GAME_WIDTH - 24, PLAYER_Y, '▶', {
-      fontFamily: 'Arial, sans-serif',
-      fontSize: '26px',
-      color: '#ffffff'
-    }).setOrigin(0.5).setAlpha(0.2).setDepth(5).setVisible(false);
+    this.rightHint = this.add.triangle(GAME_WIDTH - 24, PLAYER_Y, 0, 0, 18, 11, 0, 22, 0xffffff)
+      .setOrigin(0.5).setAlpha(0.2).setDepth(5).setVisible(false);
 
     this.magnetAura = this.add.circle(LANE_X[this.currentLane], PLAYER_Y, 48, 0xd946ef, 0.12);
     this.magnetAura.setStrokeStyle(3, 0xf0abfc, 0.85);
